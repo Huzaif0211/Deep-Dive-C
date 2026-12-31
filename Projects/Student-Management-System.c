@@ -2,7 +2,7 @@
 #include <stdlib.h>
 
 #define MAX_STUDENTS 100
-#define FILE_NAME "students.dat"
+#define FILE_NAME "students.txt"
 
 struct Student
 {
@@ -30,7 +30,7 @@ int findStudentIndex(int roll)
 
 void saveStudents()
 {
-    FILE *fp = fopen(FILE_NAME, "wb");
+    FILE *fp = fopen(FILE_NAME, "w");
 
     if (fp == NULL)
     {
@@ -38,15 +38,23 @@ void saveStudents()
         return;
     }
 
-    fwrite(&count, sizeof(int), 1, fp);
-    fwrite(students, sizeof(struct Student), count, fp);
+    fprintf(fp, "%d\n", count);
+
+    for (int i = 0; i < count; i++)
+    {
+        fprintf(fp, "%d\n%s\n%d\n%.2f\n",
+                students[i].roll,
+                students[i].name,
+                students[i].age,
+                students[i].marks);
+    }
 
     fclose(fp);
 }
 
 void loadStudents()
 {
-    FILE *fp = fopen(FILE_NAME, "rb");
+    FILE *fp = fopen(FILE_NAME, "r");
 
     if (fp == NULL)
     {
@@ -55,7 +63,7 @@ void loadStudents()
 
     int savedCount;
 
-    if (fread(&savedCount, sizeof(int), 1, fp) != 1 ||
+    if (fscanf(fp, "%d", &savedCount) != 1 ||
         savedCount < 0 || savedCount > MAX_STUDENTS)
     {
         printf("Invalid student data file.\n");
@@ -63,13 +71,22 @@ void loadStudents()
         return;
     }
 
-    size_t recordsRead = fread(
-        students,
-        sizeof(struct Student),
-        savedCount,
-        fp);
+    int recordsRead = 0;
 
-    if (recordsRead == (size_t)savedCount)
+    for (int i = 0; i < savedCount; i++)
+    {
+        if (fscanf(fp, "%d", &students[i].roll) != 1 ||
+            fscanf(fp, " %49[^\n]", students[i].name) != 1 ||
+            fscanf(fp, "%d", &students[i].age) != 1 ||
+            fscanf(fp, "%f", &students[i].marks) != 1)
+        {
+            break;
+        }
+
+        recordsRead++;
+    }
+
+    if (recordsRead == savedCount)
     {
         count = savedCount;
         printf("%d student record(s) loaded successfully.\n", count);
