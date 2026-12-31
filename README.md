@@ -15,8 +15,6 @@ It contains only the code examples and exercises I solve while learning C.
 - 08-Structures-Unions → struct, typedef, union
 - 09-Dynamic-Memory → malloc, calloc, realloc, free
 - 10-File-Handling → file reading/writing exercises
-- 11-Preprocessor → #define, #include, predefined macros
-- 12-Advanced-Concepts → function pointers, callbacks, memory leaks
 
 ## Notes
 
