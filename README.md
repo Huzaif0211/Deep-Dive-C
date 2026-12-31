@@ -1,23 +1,36 @@
 # Deep-Dive-C
 
-This is my personal C programming practice repository.  
-It contains only the code examples and exercises I solve while learning C.
+A structured collection of my C programming practice, exercises, problem-solving implementations, and projects.
 
-## Topics
+This repository documents my journey of learning C programming — starting with fundamental concepts and gradually progressing towards pointers, dynamic memory allocation, file handling, and more advanced programming concepts.
 
-- 01-Basics → Variables, data types, operators
-- 02-Control-Statements → if, else, switch
-- 03-Loops → for, while, do-while, break/continue, goto
-- 04-Functions → Functions and recursion
-- 05-Arrays → 1D and 2D arrays
-- 06-Pointers → pointers, pointer arithmetic, void, NULL, dangling, wild
-- 07-Strings → string handling, string.h functions
-- 08-Structures-Unions → struct, typedef, union
-- 09-Dynamic-Memory → malloc, calloc, realloc, free
-- 10-File-Handling → file reading/writing exercises
+## Repository Structure
 
-## Notes
+The repository is organised into topic-based directories. Each directory contains C programs and exercises related to a particular concept.
 
-- Each file should be named clearly, e.g., `for_loop_sum.c`  
-- Add comments inside code for clarity  
-- Push code regularly after practicing
+| Directory | Topics Covered |
+|---|---|
+| `01-Basics` | Variables, data types, operators, input/output |
+| `02-Control-Statements` | Conditional statements, `if-else`, `switch` |
+| `03-Loops` | `for`, `while`, `do-while`, nested loops, patterns |
+| `04-Functions` | User-defined functions, recursion, problem-solving |
+| `05-Arrays` | 1D arrays, 2D arrays, searching, sorting, matrices |
+| `06-Pointers` | Pointer basics, pointer arithmetic, pointer-based programs |
+| `07-Strings` | String manipulation, string functions, string-based problems |
+| `08-Structures-Unions` | Structures, unions, `typedef`, structured data |
+| `09-Dynamic-Memory` | `malloc()`, `calloc()`, `realloc()`, `free()` |
+| `10-File-Handling` | File operations, reading, writing, appending |
+
+## Projects
+
+This repository also includes practical projects that combine multiple C concepts.
+
+- **Student Management System** — A record-management program involving structures, functions, and file handling.
+- **Log Analyzer** — A basic log-processing program that tracks IP addresses and identifies repeated failed login attempts.
+
+## Technologies and Tools
+
+- **Language:** C
+- **Compiler:** GCC
+- **Version Control:** Git and GitHub
+- **Development Environment:** Linux
