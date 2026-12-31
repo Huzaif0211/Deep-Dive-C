@@ -31,9 +31,9 @@ A menu-driven C application for managing student records.
 - File handling
 - Binary file operations using `fwrite()` and `fread()`
 
-**Data File:** `students.dat`
+**Data File:** `students.txt`
 
-The application uses a binary file to store student records so that the data can be accessed across program executions.
+The application uses a text file to store student records so that the data can be accessed across program executions. 
 
 ### 2. Log Analyzer
 
